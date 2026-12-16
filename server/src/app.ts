@@ -5,11 +5,6 @@ export const app = express();
 
 app.use(express.json());
 
-app.use((req: Request, res: Response, next: NextFunction) => {
-  console.log(`Method: ${req.method}, Path: ${req.path}, Body: ${JSON.stringify(req.body)}`);
-  next();
-});
-
 app.get('/api/health', (req: Request, res: Response) => {
   res.json({status: 'ok'});
 });
